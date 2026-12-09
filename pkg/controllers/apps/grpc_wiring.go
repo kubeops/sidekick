@@ -405,4 +405,5 @@ func stableSelectorLabels(labels map[string]string) map[string]string {
 		}
 	}
 	return out
+
 }
