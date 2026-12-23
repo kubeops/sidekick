@@ -177,7 +177,9 @@ func (s *CommandServer) UpdateSnapshot(ctx context.Context, name, namespace stri
 	if component.LogStats.Start == nil {
 		component.LogStats.Start = pointer.StringP(info.StartTime)
 	}
-	component.LogStats.End = pointer.StringP(info.EndTime)
+	if info.Type == "success" {
+		component.LogStats.End = pointer.StringP(info.EndTime)
+	}
 	if info.Lsn != "" {
 		component.LogStats.Lsn = pointer.StringP(info.Lsn)
 	}
