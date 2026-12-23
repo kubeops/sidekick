@@ -124,5 +124,6 @@ func getContainerRestartCounts(pod *corev1.Pod) int32 {
 	for _, ics := range pod.Status.InitContainerStatuses {
 		restartCounter += ics.RestartCount
 	}
+
 	return restartCounter
 }
